@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>My Library - Tunisia's First Social Platform for Students</title>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">📚 My Library</a>
+            <ul class="nav-links">
+                <li><a href="#home">SING IN</a></li>
+                <li><a href="#features">LOG IN </a></li>
+            </ul>
+        </nav>
+    </header>
+     <!-- Hero Section -->
+     <section class="hero" id="home">
+        <div class="container">
+            <h1>📚 My Library</h1>
+            <p>Tunisia's First Social Platform for Students</p>
+            <p>Your study space, content hub, and academic community - all in one platform!</p>
+        </div>
+
+    <!-- Academic Tracks -->
+    <section class="tracks" id="tracks">
+        <div class="container">
+            <h2>🎓 Academic Tracks Supported</h2>
+            <div class="tracks-grid">
+                <a href="#" class="track-card">
+                    <div class="emoji">📘</div>
+                    <h3>Computer Science</h3>
+                    <p>Programming, algorithms, and tech resources</p>
+                </a>
+                <a href="#" class="track-card">
+                    <div class="emoji">📊</div>
+                    <h3>Economics & Management</h3>
+                    <p>Business studies and economic principles</p>
+                </a>
+                <a href="#" class="track-card">
+                    <div class="emoji">🛠️</div>
+                    <h3>Technology</h3>
+                    <p>Engineering and technical sciences</p>
+                </a>
+                <a href="#" class="track-card">
+                    <div class="emoji">🎨</div>
+                    <h3>Design Theory</h3>
+                    <p>Master the fundamentals of color theory, typography, and layout principles.</p>
+                </a> 
+                <a href="#" class="track-card">
+                    <div class="emoji">➗</div>
+                    <h3>Mathematics</h3>
+                    <p>Advanced mathematical concepts</p>
+                </a>
+                <a href="#" class="track-card">
+                    <div class="emoji">🔬</div>
+                    <h3>Applied Sciences</h3>
+                    <p>Physics, chemistry, and lab sciences</p>
+                </a>
+                <a href="#" class="track-card">
+                    <div class="emoji">🏃</div>
+                    <h3>Sports</h3>
+                    <p>Physical education and sports theory</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>📚 My Library</h3>
+                    <p>Tunisia's first social platform for students. Connecting learners across the country.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#tracks">Academic Tracks</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">🌐 Web Platform</a></li>
+                        <li><a href="#">📧 Email Support</a></li>
+                        <li><a href="#">💬 Live Chat</a></li>
+                        <li><a href="#">📞 Phone Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>&copy; 2024 My Library. All rights reserved. Made with ❤️ for Tunisian students.</p>
+        </div>
+    </footer>
+</body>
+ <!-- Dark Mode Toggle -->
+ <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+
+ <script>
+     // Dark Mode Toggle
+     function toggleDarkMode() {
+         document.body.classList.toggle('dark-mode');
+         const toggle = document.querySelector('.dark-mode-toggle');
+         const isDark = document.body.classList.contains('dark-mode');
+         toggle.textContent = isDark ? '☀️' : '🌙';
+     }
+
+     // Smooth scrolling for navigation links
+     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+         anchor.addEventListener('click', function (e) {
+             e.preventDefault();
+             const target = document.querySelector(this.getAttribute('href'));
+             if (target) {
+                 target.scrollIntoView({
+                     behavior: 'smooth',
+                     block: 'start'
+                 });
+             }
+         });
+     });
+
+     // Add scroll effect to header
+     window.addEventListener('scroll', function() {
+         const header = document.querySelector('header');
+         if (window.scrollY > 100) {
+             header.style.background = 'rgba(255, 255, 255, 0.15)';
+         } else {
+             header.style.background = 'rgba(255, 255, 255, 0.1)';
+         }
+     });
+
+     // Animate elements on scroll
+     function animateOnScroll() {
+         const elements = document.querySelectorAll('.track-card, .feature-card, .highlight-card');
+         elements.forEach(element => {
+             const elementTop = element.getBoundingClientRect().top;
+             const elementVisible = 150;
+             
+             if (elementTop < window.innerHeight - elementVisible) {
+                 element.style.opacity = '1';
+                 element.style.transform = 'translateY(0)';
+             }
+         });
+     }
+
+     // Initialize animations
+     document.addEventListener('DOMContentLoaded', function() {
+         const elements = document.querySelectorAll('.track-card, .feature-card, .highlight-card');
+         elements.forEach(element => {
+             element.style.opacity = '0';
+             element.style.transform = 'translateY(30px)';
+             element.style.transition = 'all 0.6s ease-out';
+         });
+         
+         animateOnScroll(); // Initial check
+     });
+
+     window.addEventListener('scroll', animateOnScroll);
+ </script>
+</html>
